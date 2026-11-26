@@ -511,12 +511,6 @@ a {
   word-break: break-word;
 }
 
-.footer-colophon {
-  margin: 2rem 0 0;
-  font-size: 0.875rem;
-  color: var(--ink-muted);
-}
-
 /* Native <dialog> Screenshot Lightbox */
 .screenshot-dialog {
   width: min(calc(100vw - 2rem), 34rem);

@@ -228,10 +228,6 @@ export function App() {
               GitHub
             </a>
           </div>
-
-          <p className="footer-colophon">
-            Built by {PROFILE.name} with React, TypeScript, and plain CSS. Hosted static on Cloudflare Pages.
-          </p>
         </div>
       </footer>
 
