@@ -22,6 +22,7 @@ async function writeToClipboard(text: string): Promise<boolean> {
     document.body.appendChild(textarea);
     textarea.focus();
     textarea.select();
+    textarea.setSelectionRange(0, text.length);
     const ok = document.execCommand('copy');
     document.body.removeChild(textarea);
     return ok;
@@ -49,7 +50,7 @@ export function useCopyEmail(email: string, onAnnounce: (message: string) => voi
       if (ok) {
         setCopyErrorFrom(null);
         setCopiedFrom(source);
-        onAnnounce(`Email address copied to clipboard: ${email}`);
+        onAnnounce('Email copied to clipboard');
       } else {
         setCopiedFrom(null);
         setCopyErrorFrom(source);

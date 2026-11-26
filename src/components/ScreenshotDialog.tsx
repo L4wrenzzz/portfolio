@@ -120,7 +120,7 @@ export function ScreenshotDialog({
               >
                 Previous screen
               </button>
-              <span className="dialog-counter" aria-live="polite">
+              <span className="dialog-counter">
                 {activeIndex + 1} / {screenshots.length}
               </span>
               <button

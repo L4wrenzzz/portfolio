@@ -22,9 +22,14 @@ export function App() {
   const [activeShotIndex, setActiveShotIndex] = useState<number | null>(null);
 
   const announce = useCallback((message: string) => {
-    setLiveMessage('');
-    window.requestAnimationFrame(() => {
-      setLiveMessage(message);
+    setLiveMessage((prev) => {
+      if (prev === message) {
+        window.requestAnimationFrame(() => {
+          setLiveMessage(message);
+        });
+        return '';
+      }
+      return message;
     });
   }, []);
 
@@ -202,14 +207,12 @@ export function App() {
       <footer className="site-footer" id="contact">
         <div className="stage">
           <p className="footer-availability">{PROFILE.availability}</p>
+          <p className="footer-email-address">{PROFILE.email}</p>
 
           <div className="footer-actions">
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="btn-primary footer-email-link"
-            >
+            <a href={`mailto:${PROFILE.email}`} className="btn-primary">
               <MailIcon />
-              <span>{PROFILE.email}</span>
+              <span>Email me</span>
             </a>
             <button
               type="button"

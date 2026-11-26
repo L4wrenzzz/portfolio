@@ -97,14 +97,16 @@ export function DahanGallery({ screenshots, onSelect }: DahanGalleryProps) {
                   />
                 </picture>
               </span>
-              <span className="screenshot-zoom-hint" aria-hidden="true">
-                <ExpandIcon />
+              <span className="screenshot-heading-row">
+                <strong className="screenshot-label">{shot.label}</strong>
+                <span className="screenshot-zoom-hint" aria-hidden="true">
+                  <ExpandIcon />
+                </span>
               </span>
             </button>
 
             <figcaption className="screenshot-caption">
-              <strong className="screenshot-label">{shot.label}</strong>
-              <span>{shot.caption}</span>
+              {shot.caption}
             </figcaption>
           </figure>
         ))}
